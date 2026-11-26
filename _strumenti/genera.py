@@ -262,17 +262,26 @@ def pagina_notizia(imp, a, n, lista):
                   [("Home", rel + "index.html"), (a["nome"], "index.html"), (n["titolo"], None)])
 
 
+ACCREDITAMENTO = "https://docs.google.com/forms/d/e/1FAIpQLSfY25j4rRUgPkUzuD0GA9W-o2DEhCKePXG4_yell9-rWU5ABQ/viewform"
+
+
 def come_partecipare(imp):
-    corpo = '''<div class="contenitore stretta">
+    corpo = f'''<div class="contenitore stretta">
 <h1>Come partecipare</h1>
 <div class="testo">
-<p>Questo sito raccoglie le notizie delle associazioni attive a Castellanza. Ogni associazione ha una propria pagina con una breve presentazione, i contatti e l'archivio delle notizie pubblicate.</p>
-<p>Per segnalare una notizia o un appuntamento, l'associazione compila il modulo online. L'Ufficio Stampa e Comunicazione del Comune riceve la segnalazione, la verifica e cura la pubblicazione.</p>
-<p class="segnaposto">Qui andranno il collegamento al modulo e le regole di pubblicazione.</p>
+<p>Questo sito raccoglie le notizie e gli appuntamenti delle associazioni attive a Castellanza. Ogni associazione ha una propria pagina con una breve presentazione, i contatti e l'archivio delle notizie pubblicate.</p>
+<h2>1. L'accreditamento</h2>
+<p>Per inviare notizie, l'associazione deve prima accreditarsi compilando la richiesta online. La compila una sola volta il referente che invierà le notizie. Serve un account Google: le notizie andranno inviate sempre con lo stesso account usato per l'accreditamento.</p>
+<p><a class="pulsante" href="{ACCREDITAMENTO}">Richiedi l'accreditamento</a></p>
+<h2>2. L'invio delle notizie</h2>
+<p>Dopo la verifica, il referente riceve il link al modulo per l'invio delle notizie. Per ogni notizia si indicano titolo, sommario e testo; per gli eventi anche data, orario e luogo. Si può allegare una foto.</p>
+<h2>3. La pubblicazione</h2>
+<p>Ogni notizia viene letta dall'Ufficio Stampa e Comunicazione del Comune prima della pubblicazione. Il testo può essere corretto o abbreviato, e la pubblicazione non è automatica.</p>
+<p class="segnaposto">Qui andranno le regole di pubblicazione.</p>
 </div>
 </div>'''
     return pagina("", f"Come partecipare | {NOME_SITO}",
-                  "Come segnalare le notizie delle associazioni di Castellanza.", corpo, imp,
+                  "Come le associazioni di Castellanza possono inviare le loro notizie.", corpo, imp,
                   [("Home", "index.html"), ("Come partecipare", None)])
 
 

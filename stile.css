@@ -135,6 +135,7 @@ h1,h2,h3{line-height:1.2;font-weight:700}
 /* come partecipare */
 .stretta h1{font-size:clamp(1.9rem,4vw,2.5rem);margin:1rem 0 1rem}
 .stretta .testo{padding-bottom:3.5rem}
+.stretta .testo h2{font-size:1.25rem;margin:1.75rem 0 .5rem}
 .segnaposto{background:#FFF3CD;border:2px dashed #C98A00;color:#5A3E00;padding:.75rem 1rem}
 
 /* piede */
