@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "slug": "mia-martini-blues",
+    "nome": "Mia martini blues",
+    "sigla": "MMB",
+    "contatti": {
+      "sede": "Via Calvi, 15 Castellanza"
+    }
+  }
+]
