@@ -1,0 +1,65 @@
+name: Aggiorna il sito
+
+# Ogni 10 minuti legge dal foglio di gestione le associazioni abilitate e le notizie
+# pubblicate (tramite l'app web dello script Google), rigenera il sito e lo pubblica.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: aggiorna-sito
+  cancel-in-progress: false
+
+env:
+  FEED_URL: "https://script.google.com/macros/s/AKfycby01pcE1L5hI4FGmnBE5iVuiTVJa49Vccjd50CuJ_KTPgUUGXEADDNuMyhtfjf7MNYv/exec"
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    outputs:
+      cambiato: ${{ steps.salva.outputs.cambiato }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+      - name: Scarica notizie e associazioni e rigenera le pagine
+        run: |
+          python _strumenti/aggiorna_da_feed.py
+          python _strumenti/genera.py
+      - name: Salva le modifiche
+        id: salva
+        run: |
+          git config user.name "Aggiornamento automatico"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "cambiato=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Aggiornamento automatico delle notizie"
+            git push
+            echo "cambiato=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepara la pubblicazione
+        if: steps.salva.outputs.cambiato == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  pubblica:
+    needs: aggiorna
+    if: needs.aggiorna.outputs.cambiato == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

@@ -37,9 +37,8 @@ def carica():
     notizie = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATI / "notizie").glob("*.json"))]
     per = {a["slug"]: [] for a in ass}
     for n in notizie:
-        if n["associazione"] not in per:
-            raise SystemExit(f"Notizia {n['slug']}: associazione sconosciuta {n['associazione']}")
-        per[n["associazione"]].append(n)
+        if n["associazione"] in per:
+            per[n["associazione"]].append(n)
     for lista in per.values():
         lista.sort(key=lambda n: n["data"], reverse=True)
     ass.sort(key=lambda a: (not a.get("esempio"), a["nome"].lower()))
@@ -73,7 +72,7 @@ def pagina(rel, titolo, descrizione, corpo, imp, briciole=None, home=False):
     bozza = ""
     if imp.get("prototipo"):
         bozza = ('<div class="avviso-prototipo" role="note"><strong>Prototipo per la valutazione interna.</strong> '
-                 "I dati delle associazioni vengono dal sito del Comune; le notizie dell'«Associazione di esempio» sono dimostrative.</div>")
+                 "Il sito non è ancora pubblicato ufficialmente.</div>")
     nav = ""
     if briciole:
         voci = "".join(
@@ -156,6 +155,8 @@ def articolo(n, rel, livello="h2"):
         righe = "".join(f"<dt>{k}</dt><dd>{e(ev[c])}</dd>" for k, c in (("Quando", "quando"), ("Dove", "dove")) if ev.get(c))
         parti.append(f'<dl class="evento">{righe}</dl>')
     parti.append('<div class="testo">' + "".join(f"<p>{e(p)}</p>" for p in n["testo"]) + "</div>")
+    if n.get("contatto"):
+        parti.append(f'<p class="per-info"><strong>Per informazioni:</strong> <a href="mailto:{e(n["contatto"])}">{e(n["contatto"])}</a></p>')
     parti.append("</article>")
     return "\n".join(parti)
 
@@ -204,6 +205,10 @@ def home(imp, ass, per):
     blocchi = "".join(
         f'<li><a class="box" href="{a["slug"]}/index.html">{avatar(a, "", "avatar piccolo")}<span>{e(a["nome"])}</span></a></li>'
         for a in ass)
+    indice = (f'''<section class="indice-ass" id="associazioni" aria-labelledby="t-ass"><div class="contenitore">
+  <h2 id="t-ass" class="titolo-sezione">Le associazioni</h2>
+  <ul class="boxes">{blocchi}</ul>
+</div></section>''' if ass else "")
     corpo = f'''<section class="apertura"><div class="contenitore">
   <p class="introduzione">Le associazioni che animano la vita di Castellanza raccontano qui le loro attività, gli appuntamenti e le iniziative aperte ai cittadini.</p>
 </div></section>
@@ -211,10 +216,7 @@ def home(imp, ass, per):
   <h2 id="t-notizie" class="titolo-sezione">Tutte le news</h2>
   {notizie}
 </div></section>
-<section class="indice-ass" id="associazioni" aria-labelledby="t-ass"><div class="contenitore">
-  <h2 id="t-ass" class="titolo-sezione">Le associazioni</h2>
-  <ul class="boxes">{blocchi}</ul>
-</div></section>
+{indice}
 <section class="invito"><div class="contenitore">
   <h2>Fai parte di un'associazione di Castellanza?</h2>
   <p>Puoi segnalare all'Ufficio Stampa e Comunicazione del Comune le notizie e gli appuntamenti da pubblicare su questo sito.</p>
@@ -237,13 +239,13 @@ def pagina_associazione(imp, a, lista):
         archivio = ""
     corpo = f'''<section class="intestazione-ass"><div class="contenitore">
   {avatar(a, rel, "avatar grande")}
-  <div><p class="ambito">{e(a["ambito"])}</p><h1>{e(a["nome"])}</h1><p class="descrizione">{e(a["descrizione"])}</p></div>
+  <div>{f'<p class="ambito">{e(a["ambito"])}</p>' if a.get("ambito") else ""}<h1>{e(a["nome"])}</h1>{f'<p class="descrizione">{e(a["descrizione"])}</p>' if a.get("descrizione") else ""}</div>
 </div></section>
 <div class="contenitore colonne">
   <div class="principale">{principale}{archivio}</div>
   {scheda_contatti(a)}
 </div>'''
-    return pagina(rel, f'{a["nome"]} | {NOME_SITO}', a["descrizione"], corpo, imp,
+    return pagina(rel, f'{a["nome"]} | {NOME_SITO}', a.get("descrizione") or f'Le notizie di {a["nome"]}', corpo, imp,
                   [("Home", rel + "index.html"), (a["nome"], None)])
 
 
@@ -289,8 +291,15 @@ def come_partecipare(imp):
                   [("Home", "index.html"), ("Come partecipare", None)])
 
 
+FISSE = {"fonts", "img", "_dati", "_strumenti", ".git", ".github"}
+
+
 def main():
     imp, ass, per = carica()
+    tenere = {a["slug"] for a in ass}
+    for d in RADICE.iterdir():  # toglie le cartelle di associazioni non più presenti
+        if d.is_dir() and d.name not in FISSE and d.name not in tenere and (d / "index.html").exists():
+            shutil.rmtree(d)
     for a in ass:  # ripulisce e rigenera le cartelle delle associazioni
         d = RADICE / a["slug"]
         if d.exists():
