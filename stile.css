@@ -106,7 +106,8 @@ h1,h2,h3{line-height:1.2;font-weight:700}
 .titolo-notizia{margin:.25rem 0 .6rem;font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--testo)}
 .sommario{margin:0 0 1.5rem;font-size:1.1875rem;line-height:1.5;color:var(--grigio)}
 .foto{margin:0 0 1.5rem}
-.foto img{width:100%;border-radius:4px}
+.foto img{width:100%;height:auto;border-radius:4px}
+.foto.verticale{max-width:30rem}
 .foto figcaption{font-size:.875rem;color:var(--grigio);margin-top:.5rem}
 .evento{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem;margin:0 0 1.5rem;padding:1rem 1.25rem;background:var(--fondo);border-left:4px solid var(--primario)}
 .evento dt{font-weight:700}

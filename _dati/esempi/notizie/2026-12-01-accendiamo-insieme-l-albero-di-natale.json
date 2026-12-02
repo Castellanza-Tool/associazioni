@@ -1,0 +1,26 @@
+{
+  "associazione": "co-ge-ma-comitato-genitori-ic-manzoni",
+  "data": "2026-12-01",
+  "slug": "accendiamo-insieme-l-albero-di-natale",
+  "codice": "esempio1",
+  "titolo": "Accendiamo insieme l'albero di Natale",
+  "sommario": "Sabato 5 dicembre piazza San Giulio diventa il cuore della festa: mercatino dei bambini e Babbo Natale dal primo pomeriggio, luci accese alle 18.",
+  "testo": [
+    "Il Comitato Genitori dell'Istituto comprensivo Manzoni invita le famiglie di Castellanza a vivere insieme l'avvio delle feste. Sabato 5 dicembre, in piazza San Giulio, l'albero di Natale si accenderà alle 18, davanti al Municipio.",
+    "Il pomeriggio comincia alle 14.30 con il mercatino dei bambini. Negli stessi orari Babbo Natale sarà in piazza per ricevere le letterine dei più piccoli.",
+    "Dopo l'accensione la festa continua con panettone, cioccolata calda e vin brulè, e con l'estrazione della Super Lotteria di Natale.",
+    "L'iniziativa ha il patrocinio del Comune di Castellanza ed è organizzata in collaborazione con le scuole e diverse realtà associative del territorio."
+  ],
+  "evento": {
+    "quando": "Sabato 5 dicembre 2026, dalle 14.30; accensione dell'albero alle 18",
+    "dove": "Piazza San Giulio, Castellanza"
+  },
+  "fine_evento": "2026-12-05",
+  "immagine": {
+    "file": "img/esempi/albero-di-natale-cogema.jpg",
+    "alt": "Locandina di Accendiamo insieme l'albero di Natale, sabato 5 dicembre in piazza San Giulio",
+    "didascalia": "La locandina dell'iniziativa",
+    "larghezza": 1000,
+    "altezza": 1414
+  }
+}

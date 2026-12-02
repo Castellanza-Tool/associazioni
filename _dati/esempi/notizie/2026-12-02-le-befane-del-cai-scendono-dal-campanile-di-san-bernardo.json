@@ -1,0 +1,26 @@
+{
+  "associazione": "cai-sezione-di-castellanza",
+  "data": "2026-12-02",
+  "slug": "le-befane-del-cai-scendono-dal-campanile-di-san-bernardo",
+  "codice": "esempio3",
+  "titolo": "Le Befane del CAI scendono dal campanile di San Bernardo",
+  "sommario": "Il 6 gennaio, dopo la messa delle 10 a Castegnate, l'incontro con i bambini accompagnato dalla banda Santa Cecilia e un banco di arance solidali.",
+  "testo": [
+    "Anche per l'Epifania 2027 la sezione di Castellanza del Club Alpino Italiano rinnova uno degli appuntamenti più attesi dai bambini. Mercoledì 6 gennaio, al termine della messa delle 10 nella chiesa di San Bernardo in Castegnate, le Befane del CAI si caleranno dal campanile per incontrare i più piccoli.",
+    "La mattinata sarà accompagnata dalla banda cittadina del Corpo Musicale Santa Cecilia.",
+    "Sul sagrato verrà allestito un banco per la vendita di arance. Il ricavato sarà devoluto all'Operazione Mato Grosso per sostenere le emergenze in America Latina.",
+    "L'invito è rivolto alle bambine, ai bambini e a tutti i cittadini."
+  ],
+  "evento": {
+    "quando": "Mercoledì 6 gennaio 2027, dopo la messa delle 10",
+    "dove": "Chiesa di San Bernardo, Castegnate (Castellanza)"
+  },
+  "fine_evento": "2027-01-06",
+  "immagine": {
+    "file": "img/esempi/befane-cai-2027.jpg",
+    "alt": "Locandina della discesa delle Befane del CAI dal campanile di San Bernardo, 6 gennaio 2027",
+    "didascalia": "La locandina dell'iniziativa",
+    "larghezza": 1000,
+    "altezza": 1361
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "co-ge-ma-comitato-genitori-ic-manzoni",
+    "nome": "CO.GE.MA. – Comitato Genitori I.C. Manzoni",
+    "sigla": "CGM",
+    "contatti": {}
+  },
+  {
+    "slug": "free-runners-team",
+    "nome": "Free Runners Team",
+    "sigla": "FRT",
+    "contatti": {
+      "sito": "https://www.freerunnersteam.com"
+    }
+  },
+  {
+    "slug": "cai-sezione-di-castellanza",
+    "nome": "CAI – Sezione di Castellanza",
+    "sigla": "CAI",
+    "contatti": {}
+  }
+]

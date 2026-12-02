@@ -1,0 +1,26 @@
+{
+  "associazione": "free-runners-team",
+  "data": "2026-11-30",
+  "slug": "babborun-2026",
+  "codice": "esempio2",
+  "titolo": "Babborun 2026, di corsa verso le feste",
+  "sommario": "Domenica 20 dicembre al Parco Alto Milanese due percorsi da 5 e 9 chilometri, con partenza alle 9.45 dalla Cascinetta di via Guerrini.",
+  "testo": [
+    "Torna la Babborun, la corsa natalizia organizzata dal Free Runners Team. L'appuntamento è per domenica 20 dicembre nel Parco Alto Milanese, l'area verde che unisce Busto Arsizio, Legnano e Castellanza.",
+    "Partenza alle 9.45 dalla Cascinetta di via Guerrini 40, a Busto Arsizio. I partecipanti possono scegliere tra due giri, da 5 e da 9 chilometri. Lungo il percorso è previsto un brindisi con il prosecco e, all'arrivo, un ristoro finale.",
+    "L'iscrizione costa 9 euro e comprende il pacco gara. Per informazioni e iscrizioni si può contattare Marta al 339 5704539 oppure consultare il sito freerunnersteam.com.",
+    "La manifestazione ha il patrocinio della Città di Busto Arsizio e la collaborazione del Consorzio Parco Alto Milanese."
+  ],
+  "evento": {
+    "quando": "Domenica 20 dicembre 2026, partenza alle 9.45",
+    "dove": "Cascinetta del Parco Alto Milanese, via Guerrini 40, Busto Arsizio"
+  },
+  "fine_evento": "2026-12-20",
+  "immagine": {
+    "file": "img/esempi/babborun-2026.jpg",
+    "alt": "Locandina della Babborun 2026, domenica 20 dicembre al Parco Alto Milanese",
+    "didascalia": "La locandina della corsa",
+    "larghezza": 1000,
+    "altezza": 1250
+  }
+}

@@ -35,6 +35,12 @@ def carica():
     imp = json.loads((DATI / "impostazioni.json").read_text(encoding="utf-8"))
     ass = json.loads((DATI / "associazioni.json").read_text(encoding="utf-8"))
     notizie = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATI / "notizie").glob("*.json"))]
+    # Notizie dimostrative inserite a mano (cartella _dati/esempi): l'aggiornamento automatico non le tocca.
+    esempi = DATI / "esempi"
+    if (esempi / "associazioni.json").exists():
+        gia = {a["slug"] for a in ass}
+        ass += [a for a in json.loads((esempi / "associazioni.json").read_text(encoding="utf-8")) if a["slug"] not in gia]
+        notizie += [json.loads(p.read_text(encoding="utf-8")) for p in sorted((esempi / "notizie").glob("*.json"))]
     per = {a["slug"]: [] for a in ass}
     for n in notizie:
         if n["associazione"] in per:
@@ -147,7 +153,9 @@ def articolo(n, rel, livello="h2"):
              f'<{livello} class="titolo-notizia">{e(n["titolo"])}</{livello}>',
              f'<p class="sommario">{e(n["sommario"])}</p>']
     if n.get("immagine"):
-        parti.append(f'<figure class="foto"><img src="{rel}{e(n["immagine"]["file"])}" alt="{e(n["immagine"].get("alt", ""))}" width="1200" height="675">'
+        im = n["immagine"]
+        w, h = im.get("larghezza", 1200), im.get("altezza", 675)
+        parti.append(f'<figure class="foto{" verticale" if h > w else ""}"><img src="{rel}{e(im["file"])}" alt="{e(im.get("alt", ""))}" width="{w}" height="{h}">'
                      + (f'<figcaption>{e(n["immagine"]["didascalia"])}</figcaption>' if n["immagine"].get("didascalia") else "")
                      + '</figure>')
     if n.get("evento"):
